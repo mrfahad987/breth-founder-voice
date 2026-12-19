@@ -42,10 +42,10 @@
   var SHIPPING = { customerFee: 19, freeFrom: 199, source: 'default' };
 
   /* Page A cashback display (live theme config CASHBACK ON, PCT 10, DAYS 45; live display divides by 1.15). */
-  var CASHBACK = { on: true, pct: 10, days: 45, exVatDisplay: true };
+  var CASHBACK = { on: true, pct: 10, days: 45, exVatDisplay: false };
 
   /* Known gift offer ids (used to recognise the gift; thresholds are read live from min_amount). */
-  var GIFT_OFFERS = { 1137491478: 'ear', 497671447: 'tin', 1870068752: 'tape' };
+  var GIFT_OFFERS = { 1000440183: 'ear', 1775985270: 'tin', 361668720: 'tape', 1137491478: 'ear', 497671447: 'tin', 1870068752: 'tape' };
   var GIFT_BY_PRODUCT = { 1666508203: 'ear', 791820228: 'tin', 729967260: 'tape' };
 
   /* Page A tiers: 1 pouch / 3 pouches (default) / 6 pouches. Quantities only. */
@@ -313,7 +313,7 @@
       id: t.id, qty: t.qty, label: t.label, badge: t.badge, preselect: !!t.preselect,
       nights: t.qty * 30, price: price, was: was > price ? was : null, save: was - price,
       perNight: price / (t.qty * 30), instalment: Math.round(price / 4),
-      cashback: Math.round(exVat * CASHBACK_RATE),
+      cashback: Math.round(price * CASHBACK_RATE),
       gifts: gifts, cartGifts: cartGifts, giftMismatch: giftMismatch, giftValue: giftValue, shipFree: shipFree,
       shipping: shipFree ? 0 : h(ctx.shipping.customerFee)
     };
